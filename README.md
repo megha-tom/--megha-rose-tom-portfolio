@@ -20,7 +20,7 @@ megha-rose-tom-portfolio/
 ## Featured Projects
 
 1. **Disaster Management System** (*College Project*, `2024–25`) — `ASP.NET`, `VB.NET`, `SQL Server` ([GitHub](https://github.com/megha-tom/disaster-management-system))
-2. **Full-Stack Web Application (QVault)** (*Internship Project*, `June – July 2025`) — `Angular`, `TypeScript`, `HTML`, `Tailwind CSS`
+2. **Full-Stack Web Application (QVault)** (*Internship Project*, `June – July 2025`) — `Angular`, `TypeScript`, `HTML`, `Tailwind CSS` ([GitHub](https://github.com/amal-k-a/QVault))
 3. **PetBuddy – Pet Care Management Application** (*Academic Project*, `2025–26`) — `Kotlin`, `XML`, `Android Studio`, `Firebase` ([GitHub](https://github.com/megha-tom/PetBuddy))
 
 ## Preview Locally

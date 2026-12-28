@@ -253,11 +253,8 @@
         { src: "assets/projects/qvault-teacher-dashboard.jpg", caption: "Teacher Dashboard & Management" },
         { src: "assets/projects/qvault-login.jpg", caption: "Authentication & Login Interface" }
       ],
-      githubUrl: "",
-      placeholders: [
-        "[GitHub Repository URL — Placeholder]",
-        "[Live Deployment URL — Placeholder]"
-      ],
+      githubUrl: "https://github.com/amal-k-a/QVault",
+      placeholders: [],
       nextKey: "petbuddy"
     },
     petbuddy: {
