@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Megha Rose Tom — Software &amp; Frontend Developer</title>
+  <meta name="description" content="Portfolio of Megha Rose Tom — MCA student at Rajagiri College of Social Sciences, Kochi. Skilled in Java, Python, VB.NET, Angular, TypeScript, Tailwind CSS, and SQL Server.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Custom Cursor Aura (Desktop Pointer Only) -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Line -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Top Studio Bar -->
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a class="brand" href="#hero" aria-label="Megha Rose Tom — Back to top">
+        <span class="brand-badge" aria-hidden="true">MRT</span>
+        <span class="brand-meta">
+          <span class="brand-name">Megha Rose Tom</span>
+          <span class="brand-sub">MCA Student &middot; Software &amp; Frontend</span>
+        </span>
+      </a>
+
+      <nav class="topbar-nav" id="topbar-nav" aria-label="Primary Navigation">
+        <a href="#story" class="top-link" data-section="story">Story</a>
+        <a href="#workbench" class="top-link" data-section="workbench">Skills</a>
+        <a href="#internship" class="top-link" data-section="internship">Experience</a>
+        <a href="#projects" class="top-link" data-section="projects">Projects</a>
+        <a href="#timeline" class="top-link" data-section="timeline">Journey</a>
+        <a href="#connect" class="top-link" data-section="connect">Contact</a>
+      </nav>
+
+      <div class="topbar-tools">
+        <div class="ist-pill" title="Rajagiri College of Social Sciences, Kochi (IST)">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="ist-clock">Kochi &middot; IST</span>
+        </div>
+
+        <button
+          type="button"
+          class="tool-btn"
+          id="cmd-open-btn"
+          aria-label="Open quick command palette"
+          title="Quick Command Palette (Ctrl+K / Cmd+K)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="tool-btn tool-btn-icon"
+          id="theme-toggle"
+          aria-label="Switch to midnight mode"
+          aria-pressed="false"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-accent btn-sm header-resume-cta magnetic"
+          href="assets/Megha_Rose_Tom_Resume.pdf"
+          download="Megha_Rose_Tom_Resume.pdf"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Resume</span>
+        </a>
+
+        <button
+          type="button"
+          class="tool-btn tool-btn-icon mobile-nav-toggle"
+          id="mobile-nav-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-sheet"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Sheet Navigation -->
+  <div class="mobile-sheet" id="mobile-sheet" hidden aria-hidden="true">
+    <div class="mobile-sheet-inner">
+      <div class="mobile-sheet-head">
+        <span class="mono-kicker">NAVIGATION // DIRECTORY</span>
+        <button type="button" class="tool-btn tool-btn-icon" id="mobile-sheet-close" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-sheet-links" aria-label="Mobile Navigation">
+        <a href="#hero" class="m-link">00 &middot; Intro</a>
+        <a href="#story" class="m-link">01 &middot; Story</a>
+        <a href="#workbench" class="m-link">02 &middot; Skills Workbench</a>
+        <a href="#internship" class="m-link">03 &middot; Internship</a>
+        <a href="#projects" class="m-link">04 &middot; Projects</a>
+        <a href="#timeline" class="m-link">05 &middot; Journey &amp; Credentials</a>
+        <a href="#connect" class="m-link">06 &middot; Contact</a>
+      </nav>
+      <div class="mobile-sheet-footer">
+        <a
+          class="btn btn-accent"
+          href="assets/Megha_Rose_Tom_Resume.pdf"
+          download="Megha_Rose_Tom_Resume.pdf"
+        >
+          Download Resume (PDF)
+        </a>
+        <button type="button" class="btn btn-outline" id="mobile-preview-btn">Preview PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- 00: HERO SECTION -->
+    <section class="hero" id="hero" data-chapter="00 Intro">
+      <div class="blueprint-grid" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="hero-eyebrow reveal-up">
+            <span class="tag-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              MCA Student &middot; Rajagiri College of Social Sciences, Kochi
+            </span>
+            <span class="mono-kicker">2026 &mdash; PRESENT</span>
+          </div>
+
+          <h1 class="hero-display reveal-up" style="--delay: 80ms">
+            <span class="display-line">Megha Rose Tom</span>
+            <span class="display-line display-italic">
+              <span class="serif-em">curious</span> builder of
+              <span class="rotating-word-wrap" aria-live="polite">
+                <span class="rotating-word" id="rotating-word">web interfaces.</span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero-lead reveal-up" style="--delay: 160ms">
+            MCA student with a strong foundation in computer applications, software development, and modern web technologies &mdash; combining Angular &amp; Tailwind CSS frontend craft with Java, Python, VB.NET, and SQL Server fundamentals.
+          </p>
+
+          <div class="hero-actions reveal-up" style="--delay: 240ms">
+            <a
+              class="btn btn-accent btn-lg magnetic"
+              href="assets/Megha_Rose_Tom_Resume.pdf"
+              download="Megha_Rose_Tom_Resume.pdf"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume (PDF)</span>
+            </a>
+
+            <button type="button" class="btn btn-outline btn-lg magnetic" id="open-resume-modal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span>Preview Resume</span>
+            </button>
+
+            <a class="btn btn-ghost btn-lg" href="#projects">
+              <span>Explore Work</span>
+              <span aria-hidden="true">&darr;</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-strip reveal-up" style="--delay: 320ms">
+            <a href="mailto:megharosetom@gmail.com" class="meta-chip">
+              <span class="meta-chip-label">EMAIL</span>
+              <span>megharosetom@gmail.com</span>
+            </a>
+            <a href="tel:+917012543287" class="meta-chip">
+              <span class="meta-chip-label">PHONE</span>
+              <span>+91 7012543287</span>
+            </a>
+            <a href="https://www.linkedin.com/in/megha-rose-tom-0ba477379" target="_blank" rel="noopener noreferrer" class="meta-chip">
+              <span class="meta-chip-label">LINKEDIN</span>
+              <span>megha-rose-tom-0ba477379 &#8599;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive 3D-Tilt Architecture Dossier -->
+        <aside class="hero-stage reveal-up" style="--delay: 200ms" aria-label="Interactive Developer Dossier">
+          <div class="dossier-card" id="tilt-dossier">
+            <div class="dossier-top">
+              <div class="dossier-avatar">
+                <span class="monogram">MRT</span>
+                <span class="avatar-ring" aria-hidden="true"></span>
+              </div>
+              <div class="dossier-title-block">
+                <span class="mono-kicker">DEVELOPER DOSSIER // 2026</span>
+                <h2 class="dossier-name">Megha Rose Tom</h2>
+                <p class="dossier-caption">[Optional: Profile Photo Placeholder]</p>
+              </div>
+            </div>
+
+            <!-- Interactive Layer Switcher inside the Hero Dossier -->
+            <div class="dossier-tabs" role="tablist" aria-label="Inspect developer profile layers">
+              <button type="button" class="d-tab active" data-layer="frontend" role="tab" aria-selected="true">Frontend</button>
+              <button type="button" class="d-tab" data-layer="systems" role="tab" aria-selected="false">Systems</button>
+              <button type="button" class="d-tab" data-layer="foundations" role="tab" aria-selected="false">Foundations</button>
+            </div>
+
+            <div class="dossier-layer-panel" id="dossier-layer-panel">
+              <div class="layer-content active" data-layer-panel="frontend">
+                <p class="layer-desc">Component-based single-page applications and responsive UI built with modern web technologies.</p>
+                <div class="layer-tags">
+                  <span>Angular</span>
+                  <span>TypeScript</span>
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>Tailwind CSS</span>
+                </div>
+                <div class="layer-foot">
+                  <span class="mono-kicker">APPLIED AT</span>
+                  <strong>Kristu Jayanti Software Development Center (2025)</strong>
+                </div>
+              </div>
+
+              <div class="layer-content" data-layer-panel="systems" hidden>
+                <p class="layer-desc">Object-oriented programming, backend &amp; Android application logic, API integration, and databases.</p>
+                <div class="layer-tags">
+                  <span>Java</span>
+                  <span>Python</span>
+                  <span>VB.NET</span>
+                  <span>Kotlin</span>
+                  <span>SQL Server</span>
+                  <span>Firebase</span>
+                </div>
+                <div class="layer-foot">
+                  <span class="mono-kicker">APPLIED IN</span>
+                  <strong>Disaster Management System &amp; PetBuddy</strong>
+                </div>
+              </div>
+
+              <div class="layer-content" data-layer-panel="foundations" hidden>
+                <p class="layer-desc">Software engineering fundamentals, continuous learning, and multi-language collaboration.</p>
+                <div class="layer-tags">
+                  <span>OOP</span>
+                  <span>Data Structures</span>
+                  <span>SDLC</span>
+                  <span>Cloud Computing Fundamentals</span>
+                  <span>Version Control</span>
+                </div>
+                <div class="layer-foot">
+                  <span class="mono-kicker">ACADEMIC PATH</span>
+                  <strong>BCA (2023&ndash;2026) &rarr; MCA (2026&ndash;Present)</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="dossier-stats-row">
+              <div class="mini-metric">
+                <span class="mini-metric-val">3</span>
+                <span class="mini-metric-lbl">Featured Projects</span>
+              </div>
+              <div class="mini-metric">
+                <span class="mini-metric-val">3</span>
+                <span class="mini-metric-lbl">Certifications</span>
+              </div>
+              <div class="mini-metric">
+                <span class="mini-metric-val">3</span>
+                <span class="mini-metric-lbl">Languages</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Kinetic Stack Ticker -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track">
+        <span>ANGULAR</span><span class="sep">&diams;</span>
+        <span>TYPESCRIPT</span><span class="sep">&diams;</span>
+        <span>TAILWIND CSS</span><span class="sep">&diams;</span>
+        <span>JAVA</span><span class="sep">&diams;</span>
+        <span>PYTHON</span><span class="sep">&diams;</span>
+        <span>KOTLIN</span><span class="sep">&diams;</span>
+        <span>VB.NET</span><span class="sep">&diams;</span>
+        <span>SQL SERVER</span><span class="sep">&diams;</span>
+        <span>FIREBASE</span><span class="sep">&diams;</span>
+        <span>OOP</span><span class="sep">&diams;</span>
+        <span>DATA STRUCTURES</span><span class="sep">&diams;</span>
+        <span>API INTEGRATION</span><span class="sep">&diams;</span>
+        <span>SDLC</span><span class="sep">&diams;</span>
+        <span>CLOUD COMPUTING FUNDAMENTALS</span><span class="sep">&diams;</span>
+        <!-- Duplicate for seamless loop -->
+        <span>ANGULAR</span><span class="sep">&diams;</span>
+        <span>TYPESCRIPT</span><span class="sep">&diams;</span>
+        <span>TAILWIND CSS</span><span class="sep">&diams;</span>
+        <span>JAVA</span><span class="sep">&diams;</span>
+        <span>PYTHON</span><span class="sep">&diams;</span>
+        <span>KOTLIN</span><span class="sep">&diams;</span>
+        <span>VB.NET</span><span class="sep">&diams;</span>
+        <span>SQL SERVER</span><span class="sep">&diams;</span>
+        <span>FIREBASE</span><span class="sep">&diams;</span>
+        <span>OOP</span><span class="sep">&diams;</span>
+        <span>DATA STRUCTURES</span><span class="sep">&diams;</span>
+        <span>API INTEGRATION</span><span class="sep">&diams;</span>
+        <span>SDLC</span><span class="sep">&diams;</span>
+        <span>CLOUD COMPUTING FUNDAMENTALS</span><span class="sep">&diams;</span>
+      </div>
+    </div>
+
+    <!-- 01: STORY / PROFESSIONAL SUMMARY -->
+    <section class="section" id="story" data-chapter="01 Story">
+      <div class="container">
+        <div class="chapter-grid">
+          <div class="chapter-sticky">
+            <span class="mono-kicker">01 // PROFESSIONAL SUMMARY</span>
+            <h2 class="section-heading">
+              Grounded in fundamentals.<br>
+              <span class="serif-em">Driven by curiosity.</span>
+            </h2>
+            <p class="chapter-side-note">
+              From a Bachelor of Computer Applications in Bengaluru to pursuing an MCA in Kochi, every project and internship has been about turning foundational knowledge into clean, scalable software.
+            </p>
+          </div>
+
+          <div class="story-content">
+            <article class="editorial-panel reveal-up">
+              <p class="editorial-lead">
+                MCA student with a strong foundation in computer applications, software development, and modern web technologies. Skilled in <strong>Java</strong>, <strong>Python</strong>, <strong>SQL</strong>, <strong>Angular</strong>, <strong>TypeScript</strong>, <strong>HTML</strong>, <strong>CSS</strong>, and <strong>Tailwind CSS</strong>, with hands-on experience gained through academic projects and a frontend development internship.
+              </p>
+              <p class="editorial-body">
+                Familiar with object-oriented programming (OOP), data structures, database management, backend development, SDLC, debugging, version control, API integration, and cloud computing fundamentals. Passionate about problem-solving, continuous learning, and collaborating to build efficient and scalable software solutions.
+              </p>
+            </article>
+
+            <div class="pillar-trio">
+              <div class="pillar-card reveal-up" style="--delay: 60ms">
+                <span class="pillar-num">01</span>
+                <h3>Postgraduate Focus</h3>
+                <p>Master of Computer Applications (MCA), 2026 &ndash; Present at Rajagiri College of Social Sciences, Kochi.</p>
+              </div>
+              <div class="pillar-card reveal-up" style="--delay: 120ms">
+                <span class="pillar-num">02</span>
+                <h3>Frontend Craft</h3>
+                <p>Hands-on SPA &amp; responsive UI development during my internship at Kristu Jayanti Software Development Center.</p>
+              </div>
+              <div class="pillar-card reveal-up" style="--delay: 180ms">
+                <span class="pillar-num">03</span>
+                <h3>Full-Stack Mindset</h3>
+                <p>Comfortable across UI components, API integration, relational databases, and structured SDLC workflows.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: INTERACTIVE SKILLS WORKBENCH -->
+    <section class="section section-tinted" id="workbench" data-chapter="02 Workbench">
+      <div class="container">
+        <div class="section-head-split reveal-up">
+          <div>
+            <span class="mono-kicker">02 // TECHNICAL SKILLS MATRIX</span>
+            <h2 class="section-heading">Interactive Skills Workbench</h2>
+          </div>
+          <p class="section-intro">
+            Select a competency category to inspect every skill listed in my resume and see where it was applied in real coursework or internship work.
+          </p>
+        </div>
+
+        <div class="workbench-shell reveal-up">
+          <div class="workbench-tabs" role="tablist" aria-label="Skill categories">
+            <button type="button" class="wb-tab active" data-cat="all" role="tab" aria-selected="true">
+              <span class="wb-tab-index">00</span>
+              <span class="wb-tab-title">All Competencies</span>
+              <span class="wb-tab-count">18 skills</span>
+            </button>
+            <button type="button" class="wb-tab" data-cat="languages" role="tab" aria-selected="false">
+              <span class="wb-tab-index">01</span>
+              <span class="wb-tab-title">Programming Languages</span>
+              <span class="wb-tab-count">3 skills</span>
+            </button>
+            <button type="button" class="wb-tab" data-cat="web" role="tab" aria-selected="false">
+              <span class="wb-tab-index">02</span>
+              <span class="wb-tab-title">Web Technologies</span>
+              <span class="wb-tab-count">5 skills</span>
+            </button>
+            <button type="button" class="wb-tab" data-cat="database" role="tab" aria-selected="false">
+              <span class="wb-tab-index">03</span>
+              <span class="wb-tab-title">Database</span>
+              <span class="wb-tab-count">3 skills</span>
+            </button>
+            <button type="button" class="wb-tab" data-cat="concepts" role="tab" aria-selected="false">
+              <span class="wb-tab-index">04</span>
+              <span class="wb-tab-title">Development Concepts</span>
+              <span class="wb-tab-count">6 skills</span>
+            </button>
+            <button type="button" class="wb-tab" data-cat="other" role="tab" aria-selected="false">
+              <span class="wb-tab-index">05</span>
+              <span class="wb-tab-title">Other Skills</span>
+              <span class="wb-tab-count">3 skills</span>
+            </button>
+          </div>
+
+          <div class="workbench-stage" id="workbench-stage">
+            <div class="wb-stage-header">
+              <div>
+                <span class="mono-kicker" id="wb-stage-kicker">ALL CATEGORIES // RESUME STACK</span>
+                <h3 class="wb-stage-title" id="wb-stage-title">Complete Technical Toolkit</h3>
+              </div>
+              <span class="wb-context-pill" id="wb-context-pill">Applied across BCA, MCA &amp; Frontend Internship</span>
+            </div>
+
+            <div class="wb-skills-grid" id="wb-skills-grid">
+              <!-- Programming Languages -->
+              <div class="wb-skill-tile" data-cat="languages" data-context="Core Languages · Disaster Management System (VB.NET)">
+                <span class="tile-cat">Programming Languages</span>
+                <strong class="tile-name">Java</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="languages" data-context="Core Programming &amp; Problem Solving">
+                <span class="tile-cat">Programming Languages</span>
+                <strong class="tile-name">Python</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="languages" data-context="Applied in Disaster Management System (ASP.NET / VB.NET)">
+                <span class="tile-cat">Programming Languages</span>
+                <strong class="tile-name">VB.NET</strong>
+              </div>
+
+              <!-- Web Technologies -->
+              <div class="wb-skill-tile" data-cat="web" data-context="Applied in Internship &amp; Full-Stack Web Application">
+                <span class="tile-cat">Web Technologies</span>
+                <strong class="tile-name">Angular</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="web" data-context="Applied in Internship &amp; Full-Stack Web Application">
+                <span class="tile-cat">Web Technologies</span>
+                <strong class="tile-name">TypeScript</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="web" data-context="Applied in Internship &amp; Full-Stack Web Application">
+                <span class="tile-cat">Web Technologies</span>
+                <strong class="tile-name">HTML</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="web" data-context="Core Web Styling">
+                <span class="tile-cat">Web Technologies</span>
+                <strong class="tile-name">CSS</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="web" data-context="Applied in Internship &amp; Full-Stack Web Application">
+                <span class="tile-cat">Web Technologies</span>
+                <strong class="tile-name">Tailwind CSS</strong>
+              </div>
+
+              <!-- Database -->
+              <div class="wb-skill-tile" data-cat="database" data-context="Applied in Disaster Management System">
+                <span class="tile-cat">Database</span>
+                <strong class="tile-name">SQL Server</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="database" data-context="Relational Querying &amp; Data Handling">
+                <span class="tile-cat">Database</span>
+                <strong class="tile-name">SQL</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="database" data-context="Schema &amp; Data Organization">
+                <span class="tile-cat">Database</span>
+                <strong class="tile-name">Database Management</strong>
+              </div>
+
+              <!-- Development Concepts -->
+              <div class="wb-skill-tile" data-cat="concepts" data-context="Core Software Design">
+                <span class="tile-cat">Development Concepts</span>
+                <strong class="tile-name">Object-Oriented Programming (OOP)</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="concepts" data-context="Algorithmic Foundations">
+                <span class="tile-cat">Development Concepts</span>
+                <strong class="tile-name">Data Structures</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="concepts" data-context="Server-Side Fundamentals">
+                <span class="tile-cat">Development Concepts</span>
+                <strong class="tile-name">Backend Development</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="concepts" data-context="Collaborated with Backend Team during Internship">
+                <span class="tile-cat">Development Concepts</span>
+                <strong class="tile-name">API Integration</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="concepts" data-context="Structured Engineering Lifecycle">
+                <span class="tile-cat">Development Concepts</span>
+                <strong class="tile-name">Software Development Life Cycle (SDLC)</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="concepts" data-context="Cloud Architecture Basics">
+                <span class="tile-cat">Development Concepts</span>
+                <strong class="tile-name">Cloud Computing Fundamentals</strong>
+              </div>
+
+              <!-- Other Skills -->
+              <div class="wb-skill-tile" data-cat="other" data-context="Applied during Frontend Internship">
+                <span class="tile-cat">Other Skills</span>
+                <strong class="tile-name">Responsive UI Development</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="other" data-context="Performance &amp; Code Quality Optimization">
+                <span class="tile-cat">Other Skills</span>
+                <strong class="tile-name">Debugging</strong>
+              </div>
+              <div class="wb-skill-tile" data-cat="other" data-context="Collaborative Code Management">
+                <span class="tile-cat">Other Skills</span>
+                <strong class="tile-name">Version Control</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: INTERNSHIP EXPERIENCE (STICKY STORYTELLING) -->
+    <section class="section" id="internship" data-chapter="03 Experience">
+      <div class="container">
+        <div class="experience-split">
+          <div class="experience-sticky">
+            <span class="mono-kicker">03 // INTERNSHIP EXPERIENCE</span>
+            <h2 class="section-heading">Frontend Developer Intern</h2>
+            <p class="exp-org">Kristu Jayanti Software Development Center</p>
+            <span class="date-chip">June 2025 &ndash; July 2025</span>
+
+            <!-- Interactive Component Blueprint Graphic -->
+            <div class="spa-blueprint" aria-label="Interactive SPA Architecture Breakdown">
+              <div class="spa-node spa-node-root">
+                <span class="mono-kicker">COMPONENT ARCHITECTURE</span>
+                <strong>Angular SPA Shell</strong>
+              </div>
+              <div class="spa-connectors" aria-hidden="true"></div>
+              <div class="spa-children">
+                <div class="spa-node">
+                  <span>TypeScript</span>
+                  <small>Dynamic Logic</small>
+                </div>
+                <div class="spa-node">
+                  <span>Tailwind CSS</span>
+                  <small>Responsive UI</small>
+                </div>
+                <div class="spa-node">
+                  <span>Optimization</span>
+                  <small>Debugging</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="experience-cards">
+            <article class="exp-step-card reveal-up">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Project-Based Angular Mastery</h3>
+                <p>Gained hands-on experience in Angular (TypeScript), HTML, and Tailwind CSS through project-based learning.</p>
+              </div>
+            </article>
+
+            <article class="exp-step-card reveal-up" style="--delay: 70ms">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Component-Based SPA Architecture</h3>
+                <p>Developed dynamic single-page applications (SPAs) using a component-based architecture.</p>
+              </div>
+            </article>
+
+            <article class="exp-step-card reveal-up" style="--delay: 140ms">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Responsive UI Implementation</h3>
+                <p>Implemented responsive user interface designs using Tailwind CSS.</p>
+              </div>
+            </article>
+
+            <article class="exp-step-card reveal-up" style="--delay: 210ms">
+              <span class="step-num">04</span>
+              <div>
+                <h3>Debugging &amp; Performance Optimization</h3>
+                <p>Debugged and optimized frontend code to improve application performance.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: PROJECTS SHOWCASE + CASE STUDY DRAWER -->
+    <section class="section section-tinted" id="projects" data-chapter="04 Projects">
+      <div class="container">
+        <div class="section-head-split reveal-up">
+          <div>
+            <span class="mono-kicker">04 // SELECTED PROJECTS</span>
+            <h2 class="section-heading">Built Across College, Internship &amp; Mobile</h2>
+          </div>
+          <p class="section-intro">
+            Explore real application screenshots, architecture highlights, and source repositories across web and Android projects. Click any project to view its full screenshot gallery and case study.
+          </p>
+        </div>
+
+        <div class="showcase-grid showcase-grid-3">
+          <!-- Project 1: Disaster Management System -->
+          <article class="showcase-card reveal-up" data-project="disaster">
+            <div class="showcase-visual showcase-visual-system">
+              <div class="visual-chrome">
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-path">project://college/disaster-management</span>
+              </div>
+              <div class="visual-shot-frame">
+                <img
+                  src="assets/projects/disaster-citizen-dashboard.jpg"
+                  alt="Disaster Management System Citizen Dashboard interface showing report submission, alerts, help requests, and emergency contacts"
+                  loading="lazy"
+                >
+              </div>
+            </div>
+
+            <div class="showcase-body">
+              <div class="showcase-top">
+                <span class="type-pill">College Project</span>
+                <span class="mono-kicker">01 / WEB APPLICATION</span>
+              </div>
+              <h3 class="showcase-title">Disaster Management System</h3>
+              <p class="showcase-desc">
+                Developed a web-based disaster management application using ASP.NET (VB.NET) and SQL Server to streamline disaster reporting, real-time alerts, preparedness resources, and citizen-admin help coordination.
+              </p>
+
+              <div class="showcase-stack">
+                <span>ASP.NET</span>
+                <span>VB.NET</span>
+                <span>SQL Server</span>
+              </div>
+
+              <div class="showcase-footer">
+                <button type="button" class="btn btn-outline btn-sm open-project-drawer" data-project="disaster">
+                  Case Study &amp; Photos &rarr;
+                </button>
+                <a
+                  href="https://github.com/megha-tom/disaster-management-system"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-accent btn-sm github-btn"
+                  aria-label="Open Disaster Management System GitHub repository in a new tab"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+                  </svg>
+                  <span>GitHub &#8599;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Full-Stack Web Application (QVault) -->
+          <article class="showcase-card reveal-up" style="--delay: 80ms" data-project="fullstack">
+            <div class="showcase-visual showcase-visual-spa">
+              <div class="visual-chrome">
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-path">project://internship/qvault-web-app</span>
+              </div>
+              <div class="visual-shot-frame">
+                <img
+                  src="assets/projects/qvault-student-portal.jpg"
+                  alt="QVault Full-Stack Web Application student portal showing department-wise previous year question paper access"
+                  loading="lazy"
+                >
+              </div>
+            </div>
+
+            <div class="showcase-body">
+              <div class="showcase-top">
+                <span class="type-pill type-pill-coral">Internship Project</span>
+                <span class="mono-kicker">02 / QVAULT &middot; ANGULAR</span>
+              </div>
+              <h3 class="showcase-title">Full-Stack Web Application</h3>
+              <p class="showcase-subtitle">QVault &mdash; Previous Year Question Paper Repository</p>
+              <p class="showcase-desc">
+                Contributed to frontend development by building responsive user interface components and collaborated with the backend team to support API integration for student and faculty question paper portals.
+              </p>
+
+              <div class="showcase-stack">
+                <span>Angular</span>
+                <span>TypeScript</span>
+                <span>HTML</span>
+                <span>Tailwind CSS</span>
+              </div>
+
+              <div class="showcase-footer">
+                <button type="button" class="btn btn-outline btn-sm open-project-drawer" data-project="fullstack">
+                  Case Study &amp; Photos &rarr;
+                </button>
+                <span class="placeholder-inline">[GitHub / Demo Link Placeholder]</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: PetBuddy – Pet Care Management Application -->
+          <article class="showcase-card reveal-up" style="--delay: 160ms" data-project="petbuddy">
+            <div class="showcase-visual showcase-visual-mobile">
+              <div class="visual-chrome">
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-path">android://petbuddy/pet-care-app</span>
+              </div>
+              <div class="visual-mobile-pair">
+                <div class="phone-frame">
+                  <img
+                    src="assets/projects/petbuddy-dashboard.jpg"
+                    alt="PetBuddy Android app home dashboard with My Pets, Health, Reminders, and Expenses"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="phone-frame phone-frame-offset">
+                  <img
+                    src="assets/projects/petbuddy-my-pets.jpg"
+                    alt="PetBuddy My Pets screen showing multi-pet profile cards"
+                    loading="lazy"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-body">
+              <div class="showcase-top">
+                <span class="type-pill type-pill-emerald">Academic Project</span>
+                <span class="mono-kicker">03 / ANDROID APPLICATION</span>
+              </div>
+              <h3 class="showcase-title">PetBuddy &ndash; Pet Care Management Application</h3>
+              <ul class="showcase-bullets">
+                <li>Developed an Android application designed to help pet owners manage their pets and daily care activities.</li>
+                <li>Implemented features for pet profile management, health tracking, reminders and notifications, and expense tracking.</li>
+                <li>Used Firebase Firestore for storing and managing pet-related information.</li>
+              </ul>
+
+              <div class="showcase-stack">
+                <span>Kotlin</span>
+                <span>XML</span>
+                <span>Android Studio</span>
+                <span>Firebase</span>
+              </div>
+
+              <div class="showcase-footer">
+                <button type="button" class="btn btn-outline btn-sm open-project-drawer" data-project="petbuddy">
+                  Case Study &amp; Photos &rarr;
+                </button>
+                <a
+                  href="https://github.com/megha-tom/PetBuddy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-accent btn-sm github-btn"
+                  aria-label="Open PetBuddy GitHub repository in a new tab"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+                  </svg>
+                  <span>GitHub &#8599;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: HORIZONTAL ACADEMIC & CREDENTIAL JOURNEY (2023 -> PRESENT) -->
+    <section class="section" id="timeline" data-chapter="05 Journey">
+      <div class="container">
+        <div class="section-head-split reveal-up">
+          <div>
+            <span class="mono-kicker">05 // CHRONOLOGICAL JOURNEY</span>
+            <h2 class="section-heading">Education &amp; Certifications</h2>
+          </div>
+          <div class="rail-controls" aria-label="Scroll timeline horizontally">
+            <button type="button" class="tool-btn tool-btn-icon" id="rail-prev" aria-label="Scroll journey left">&larr;</button>
+            <button type="button" class="tool-btn tool-btn-icon" id="rail-next" aria-label="Scroll journey right">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="journey-rail" id="journey-rail" tabindex="0" aria-label="Horizontal timeline of education, certifications, and internship">
+          <article class="journey-node reveal-up">
+            <span class="node-year">2023 &ndash; 2026</span>
+            <span class="node-kind">Education &middot; Undergraduate</span>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p class="node-place">Kristu Jayanti University, Bengaluru</p>
+            <p class="placeholder-inline">[Optional: Percentage / CGPA Placeholder]</p>
+          </article>
+
+          <article class="journey-node reveal-up" style="--delay: 60ms">
+            <span class="node-year">2023</span>
+            <span class="node-kind">Certification</span>
+            <h3>Digital Engineering</h3>
+            <p class="node-place">FutureSkills Prime</p>
+            <p class="placeholder-inline">[Optional: Credential URL Placeholder]</p>
+          </article>
+
+          <article class="journey-node reveal-up" style="--delay: 120ms">
+            <span class="node-year">2024</span>
+            <span class="node-kind">Certification</span>
+            <h3>Network Fundamentals</h3>
+            <p class="node-place">Infosys Springboard</p>
+            <p class="placeholder-inline">[Optional: Credential URL Placeholder]</p>
+          </article>
+
+          <article class="journey-node journey-node-accent reveal-up" style="--delay: 180ms">
+            <span class="node-year">June &ndash; July 2025</span>
+            <span class="node-kind">Internship Experience</span>
+            <h3>Frontend Developer Intern</h3>
+            <p class="node-place">Kristu Jayanti Software Development Center</p>
+            <p class="node-note">Angular (TypeScript), HTML, Tailwind CSS SPAs &amp; optimization.</p>
+          </article>
+
+          <article class="journey-node reveal-up" style="--delay: 240ms">
+            <span class="node-year">2025</span>
+            <span class="node-kind">Certification</span>
+            <h3>Salesforce Administrative Explorer</h3>
+            <p class="node-place">FutureSkills Prime</p>
+            <p class="placeholder-inline">[Optional: Credential URL Placeholder]</p>
+          </article>
+
+          <article class="journey-node journey-node-live reveal-up" style="--delay: 300ms">
+            <span class="node-year">2026 &ndash; Present</span>
+            <span class="node-kind">Education &middot; Postgraduate</span>
+            <h3>Master of Computer Applications (MCA)</h3>
+            <p class="node-place">Rajagiri College of Social Sciences, Kochi</p>
+            <p class="placeholder-inline">[Optional: Specialization / CGPA Placeholder]</p>
+          </article>
+        </div>
+
+        <!-- Soft Skills & Languages Human Layer -->
+        <div class="human-layer-grid">
+          <div class="card-editorial reveal-up">
+            <span class="mono-kicker">COLLABORATION &amp; MINDSET // SOFT SKILLS</span>
+            <h3 class="human-title">How I Work With Teams</h3>
+            <div class="pill-cluster">
+              <span class="soft-pill">Problem-solving</span>
+              <span class="soft-pill">Adaptability</span>
+              <span class="soft-pill">Teamwork</span>
+              <span class="soft-pill">Collaboration</span>
+              <span class="soft-pill">Interpersonal Communication</span>
+            </div>
+          </div>
+
+          <div class="card-editorial reveal-up" style="--delay: 80ms">
+            <span class="mono-kicker">COMMUNICATION // LANGUAGES</span>
+            <h3 class="human-title">Languages</h3>
+            <div class="language-trio">
+              <div class="lang-box">
+                <strong>English</strong>
+              </div>
+              <div class="lang-box">
+                <strong>Malayalam</strong>
+              </div>
+              <div class="lang-box">
+                <strong>Hindi</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: CONTACT & RESUME HUB -->
+    <section class="section section-tinted" id="connect" data-chapter="06 Contact">
+      <div class="container">
+        <div class="connect-grid">
+          <div class="connect-left reveal-up">
+            <span class="mono-kicker">06 // LET&rsquo;S CONNECT</span>
+            <h2 class="section-heading">
+              Open to software &amp; frontend <span class="serif-em">conversations.</span>
+            </h2>
+            <p class="section-intro">
+              Reach me directly via email, phone, or LinkedIn, or download a copy of my resume PDF.
+            </p>
+
+            <div class="connect-cta-row">
+              <a
+                class="btn btn-accent btn-lg magnetic"
+                href="assets/Megha_Rose_Tom_Resume.pdf"
+                download="Megha_Rose_Tom_Resume.pdf"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Resume (PDF)</span>
+              </a>
+              <button type="button" class="btn btn-outline btn-lg" id="connect-preview-btn">
+                Preview PDF
+              </button>
+            </div>
+
+            <div class="contact-channel-list">
+              <div class="channel-row">
+                <div>
+                  <span class="mono-kicker">EMAIL</span>
+                  <a href="mailto:megharosetom@gmail.com" class="channel-val">megharosetom@gmail.com</a>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="megharosetom@gmail.com">Copy</button>
+              </div>
+
+              <div class="channel-row">
+                <div>
+                  <span class="mono-kicker">PHONE</span>
+                  <a href="tel:+917012543287" class="channel-val">+91 7012543287</a>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="+917012543287">Copy</button>
+              </div>
+
+              <div class="channel-row">
+                <div>
+                  <span class="mono-kicker">LINKEDIN</span>
+                  <a href="https://www.linkedin.com/in/megha-rose-tom-0ba477379" target="_blank" rel="noopener noreferrer" class="channel-val">
+                    linkedin.com/in/megha-rose-tom-0ba477379
+                  </a>
+                </div>
+                <a href="https://www.linkedin.com/in/megha-rose-tom-0ba477379" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open &#8599;</a>
+              </div>
+
+              <div class="channel-row">
+                <div>
+                  <span class="mono-kicker">GITHUB</span>
+                  <a href="https://github.com/megha-tom" target="_blank" rel="noopener noreferrer" class="channel-val">
+                    github.com/megha-tom
+                  </a>
+                </div>
+                <a href="https://github.com/megha-tom" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open &#8599;</a>
+              </div>
+
+              <div class="channel-row channel-row-placeholder">
+                <div>
+                  <span class="mono-kicker">AVAILABILITY &amp; LOCATION NOTE</span>
+                  <span class="placeholder-inline">[Current Address / Availability Note Placeholder]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-editorial connect-form-panel reveal-up" style="--delay: 100ms">
+            <span class="mono-kicker">DIRECT MESSAGE // MAILTO COMPOSER</span>
+            <h3 class="human-title">Draft an Email</h3>
+            <p class="form-note">
+              Opens your default email client pre-addressed to <code>megharosetom@gmail.com</code>.
+            </p>
+            <form id="mailto-form" class="composer-form">
+              <div class="field">
+                <label for="sender-name">Your Name</label>
+                <input type="text" id="sender-name" name="name" placeholder="Enter your name" required>
+              </div>
+              <div class="field">
+                <label for="email-subject">Subject</label>
+                <input type="text" id="email-subject" name="subject" placeholder="Internship / Software Role Inquiry" required>
+              </div>
+              <div class="field">
+                <label for="email-message">Message</label>
+                <textarea id="email-message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-accent">Open in Email Client &rarr;</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Bottom Chapter Pill (Desktop/Tablet) -->
+  <nav class="chapter-dock" aria-label="Chapter progress">
+    <span class="dock-indicator" id="dock-chapter-label">00 Intro</span>
+    <span class="dock-sep" aria-hidden="true">/</span>
+    <a href="#workbench" class="dock-shortcut">Skills</a>
+    <a href="#projects" class="dock-shortcut">Projects</a>
+    <a href="#connect" class="dock-shortcut">Contact</a>
+    <a href="#top" class="dock-top" aria-label="Scroll to top">&uarr;</a>
+  </nav>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Megha Rose Tom</strong>
+        <p class="footer-sub">MCA Student &middot; Rajagiri College of Social Sciences, Kochi</p>
+      </div>
+      <div class="footer-right">
+        <a href="assets/Megha_Rose_Tom_Resume.pdf" download="Megha_Rose_Tom_Resume.pdf" class="btn btn-outline btn-sm">Download Resume (PDF)</a>
+        <a href="#top" class="footer-up">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Case-Study Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="project-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono-kicker" id="drawer-kicker">PROJECT CASE STUDY</span>
+          <h2 class="drawer-title" id="drawer-title">Project Title</h2>
+        </div>
+        <button type="button" class="tool-btn tool-btn-icon" id="drawer-close" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="drawer-switch-btn">Switch Project &rarr;</button>
+        <a href="assets/Megha_Rose_Tom_Resume.pdf" download="Megha_Rose_Tom_Resume.pdf" class="btn btn-accent btn-sm">Download Resume (PDF)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Command Palette (Ctrl+K / Cmd+K) -->
+  <div class="palette-backdrop" id="cmd-palette" hidden role="dialog" aria-modal="true" aria-labelledby="cmd-label">
+    <div class="palette-box">
+      <div class="palette-search-row">
+        <span class="mono-kicker" id="cmd-label">JUMP TO</span>
+        <input type="text" id="cmd-input" placeholder="Search sections, skills, resume, or actions..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="palette-list" id="cmd-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Resume PDF Preview Modal -->
+  <div class="modal-backdrop" id="resume-modal" hidden role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="resume-modal-title" class="modal-title">Resume &mdash; Megha Rose Tom (PDF)</h2>
+        <div class="modal-header-actions">
+          <a
+            class="btn btn-accent btn-sm"
+            href="assets/Megha_Rose_Tom_Resume.pdf"
+            download="Megha_Rose_Tom_Resume.pdf"
+          >
+            Download PDF
+          </a>
+          <button type="button" class="tool-btn tool-btn-icon" id="close-resume-modal" aria-label="Close resume preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe src="assets/Megha_Rose_Tom_Resume.pdf" title="Megha Rose Tom Resume PDF" class="pdf-frame"></iframe>
+        <p class="pdf-fallback">
+          If the embedded PDF preview does not display in your browser,
+          <a href="assets/Megha_Rose_Tom_Resume.pdf" download="Megha_Rose_Tom_Resume.pdf">click here to download the PDF</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
