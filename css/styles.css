@@ -482,9 +482,12 @@ textarea {
 /* Hero Section */
 .hero {
   position: relative;
-  padding: 58px 0 74px;
+  padding: 64px 0 78px;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(640px circle at 14% 18%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%),
+    radial-gradient(560px circle at 88% 22%, color-mix(in srgb, var(--coral) 12%, transparent), transparent 65%);
 }
 
 .blueprint-grid {
@@ -1180,12 +1183,25 @@ textarea {
 .showcase-card {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--border-strong);
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--shadow-sm);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.showcase-card-cobalt {
+  border-top-color: var(--accent);
+}
+
+.showcase-card-coral {
+  border-top-color: var(--coral);
+}
+
+.showcase-card-emerald {
+  border-top-color: var(--emerald);
 }
 
 .showcase-card:hover {
@@ -1198,16 +1214,27 @@ textarea {
   border-bottom: 1px solid var(--border);
 }
 
+.showcase-visual-trigger {
+  width: 100%;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  display: block;
+}
+
 .showcase-visual-system {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--surface)), var(--bg-tinted));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--surface)), var(--bg-tinted));
 }
 
 .showcase-visual-spa {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--coral) 13%, var(--surface)), var(--bg-tinted));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--coral) 14%, var(--surface)), var(--bg-tinted));
 }
 
 .showcase-visual-mobile {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--emerald) 14%, var(--surface)), var(--bg-tinted));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--emerald) 15%, var(--surface)), var(--bg-tinted));
 }
 
 .visual-chrome {
@@ -1222,23 +1249,40 @@ textarea {
   height: 9px;
   border-radius: 50%;
   background: var(--border-strong);
+  flex-shrink: 0;
 }
 
 .chrome-path {
-  margin-left: 8px;
+  margin-left: 6px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  flex: 1;
+}
+
+.chrome-action {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, transform 0.2s var(--ease-out);
+}
+
+.showcase-visual-trigger:hover .chrome-action {
+  opacity: 1;
+  transform: translateX(2px);
 }
 
 .visual-shot-frame {
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  background: var(--surface);
+  background: #ffffff;
   aspect-ratio: 16 / 10;
   box-shadow: var(--shadow-sm);
 }
@@ -1247,13 +1291,13 @@ textarea {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center;
   transition: transform 0.35s var(--ease-out);
 }
 
 .showcase-card:hover .visual-shot-frame img {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 
 .visual-mobile-pair {
@@ -1412,26 +1456,82 @@ textarea {
 }
 
 .journey-rail {
+  position: relative;
   display: flex;
   gap: 18px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 6px 2px 18px;
+  padding: 18px 2px 18px;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
 
 .journey-node {
+  position: relative;
   flex: 0 0 300px;
   scroll-snap-align: start;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 22px;
+  padding: 24px 22px 22px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), var(--shadow-sm);
+  transition: transform 0.2s var(--ease-out), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.journey-node::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: -18px;
+  height: 2px;
+  background: var(--border-strong);
+}
+
+.journey-node:last-child::before {
+  right: 0;
+}
+
+.journey-node:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.node-dot {
+  position: absolute;
+  top: -17px;
+  left: 22px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.node-dot-coral {
+  background: var(--coral);
+  box-shadow: 0 0 0 3px var(--coral-soft);
+}
+
+.node-dot-emerald {
+  background: var(--emerald);
+  box-shadow: 0 0 0 3px var(--emerald-soft);
+}
+
+.node-grade {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
 }
 
 .journey-node-accent {
@@ -1785,16 +1885,33 @@ textarea {
   background: var(--surface);
 }
 
+.drawer-shot-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #ffffff;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
 .drawer-shot img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.drawer-shot-btn:hover img {
+  transform: scale(1.03);
 }
 
 .drawer-gallery-mobile .drawer-shot img {
   aspect-ratio: 9 / 17;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .drawer-shot figcaption {
@@ -1803,6 +1920,38 @@ textarea {
   font-size: 0.68rem;
   color: var(--ink-muted);
   border-top: 1px solid var(--border);
+}
+
+.lightbox-backdrop {
+  z-index: 360;
+}
+
+.lightbox-dialog {
+  width: min(1040px, 100%);
+  max-height: 90vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lightbox-body {
+  padding: 16px;
+  background: var(--bg-tinted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.lightbox-body img {
+  max-width: 100%;
+  max-height: calc(90vh - 96px);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
 }
 
 /* Command Palette */

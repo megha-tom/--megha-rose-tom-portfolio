@@ -228,10 +228,11 @@
         "Helping Affected People & Preparedness Resources: Request/offer help for food, shelter, medical aid, and clothing alongside emergency contacts and safety guides."
       ],
       gallery: [
+        { src: "assets/projects/disaster-alerts.jpg", caption: "Manage Disaster Alerts" },
         { src: "assets/projects/disaster-citizen-dashboard.jpg", caption: "Citizen Dashboard & Emergency Contacts" },
-        { src: "assets/projects/disaster-report.jpg", caption: "Report a Disaster Form" },
         { src: "assets/projects/disaster-admin-dashboard.jpg", caption: "Admin Dashboard Metrics" },
-        { src: "assets/projects/disaster-alerts.jpg", caption: "Manage Disaster Alerts" }
+        { src: "assets/projects/disaster-report.jpg", caption: "Report a Disaster Form" },
+        { src: "assets/projects/disaster-resources.jpg", caption: "Manage Preparedness Resources" }
       ],
       githubUrl: "https://github.com/megha-tom/disaster-management-system",
       placeholders: [],
@@ -301,7 +302,9 @@
       .map(
         (shot) => `
           <figure class="drawer-shot">
-            <img src="${shot.src}" alt="${data.title} — ${shot.caption}" loading="lazy">
+            <button type="button" class="drawer-shot-btn" data-zoom-src="${shot.src}" data-zoom-caption="${data.title} — ${shot.caption}" aria-label="Zoom ${shot.caption}">
+              <img src="${shot.src}" alt="${data.title} — ${shot.caption}" loading="lazy">
+            </button>
             <figcaption>${shot.caption}</figcaption>
           </figure>
         `
@@ -348,6 +351,43 @@
       </div>
       ${repoBlockHtml}
     `;
+
+    drawerBody.querySelectorAll(".drawer-shot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openLightbox(
+          btn.getAttribute("data-zoom-src") || "",
+          btn.getAttribute("data-zoom-caption") || "Screenshot Preview"
+        );
+      });
+    });
+  }
+
+  /* Lightbox Zoom */
+  const lightboxModal = document.getElementById("lightbox-modal");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const closeLightboxBtn = document.getElementById("close-lightbox");
+
+  function openLightbox(src, caption) {
+    if (!lightboxModal || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = caption;
+    if (lightboxCaption) lightboxCaption.textContent = caption;
+    lightboxModal.hidden = false;
+    if (closeLightboxBtn) closeLightboxBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightboxModal || lightboxModal.hidden) return;
+    lightboxModal.hidden = true;
+    if (lightboxImg) lightboxImg.src = "";
+  }
+
+  if (closeLightboxBtn) closeLightboxBtn.addEventListener("click", closeLightbox);
+  if (lightboxModal) {
+    lightboxModal.addEventListener("click", (event) => {
+      if (event.target === lightboxModal) closeLightbox();
+    });
   }
 
   function openProjectDrawer(key, triggerEl) {
@@ -667,6 +707,10 @@
       if (cmdPalette && cmdPalette.hidden) openCommandPalette();
       else closeCommandPalette();
     } else if (event.key === "Escape") {
+      if (lightboxModal && !lightboxModal.hidden) {
+        closeLightbox();
+        return;
+      }
       closeCommandPalette();
       closeProjectDrawer();
       closeResumeModal();
