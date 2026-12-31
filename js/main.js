@@ -530,9 +530,10 @@
     revealEls.forEach((el) => el.classList.add("is-in"));
   }
 
-  /* 9. Custom Pointer Aura & Magnetic Buttons */
+  /* 9. Custom Pointer Aura, Project Pill Morph & Magnetic Buttons */
   const cursorRing = document.getElementById("cursor-ring");
   const cursorDot = document.getElementById("cursor-dot");
+  const cursorLabel = document.getElementById("cursor-label");
 
   if (cursorRing && cursorDot && finePointer && !reducedMotion) {
     let mouseX = -100;
@@ -556,16 +557,44 @@
     function animateCursor() {
       ringX += (mouseX - ringX) * 0.18;
       ringY += (mouseY - ringY) * 0.18;
-      const offset = cursorRing.classList.contains("is-active") ? 24 : 17;
-      cursorRing.style.transform = `translate3d(${ringX - offset}px, ${ringY - offset}px, 0)`;
+      const isProject = cursorRing.classList.contains("is-project");
+      const isActive = cursorRing.classList.contains("is-active");
+      const offsetX = isProject ? 36 : isActive ? 24 : 17;
+      const offsetY = isProject ? 15 : isActive ? 24 : 17;
+      cursorRing.style.transform = `translate3d(${ringX - offsetX}px, ${ringY - offsetY}px, 0)`;
       window.requestAnimationFrame(animateCursor);
     }
     window.requestAnimationFrame(animateCursor);
 
-    const interactiveTargets = document.querySelectorAll("a, button, .wb-skill-tile, .showcase-card");
+    const projectTriggers = document.querySelectorAll(".showcase-visual-trigger");
+    projectTriggers.forEach((el) => {
+      el.addEventListener("mouseenter", () => {
+        cursorRing.classList.add("is-project");
+        if (cursorLabel) cursorLabel.textContent = "VIEW";
+      });
+      el.addEventListener("mouseleave", () => {
+        cursorRing.classList.remove("is-project");
+        if (cursorLabel) cursorLabel.textContent = "";
+      });
+    });
+
+    const interactiveTargets = document.querySelectorAll("a, button, .wb-skill-tile");
     interactiveTargets.forEach((el) => {
+      if (el.classList.contains("showcase-visual-trigger")) return;
       el.addEventListener("mouseenter", () => cursorRing.classList.add("is-active"));
       el.addEventListener("mouseleave", () => cursorRing.classList.remove("is-active"));
+    });
+
+    document.querySelectorAll(".magnetic").forEach((el) => {
+      el.addEventListener("mousemove", (event) => {
+        const rect = el.getBoundingClientRect();
+        const dx = (event.clientX - rect.left - rect.width / 2) * 0.16;
+        const dy = (event.clientY - rect.top - rect.height / 2) * 0.16;
+        el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      el.addEventListener("mouseleave", () => {
+        el.style.transform = "";
+      });
     });
   }
 

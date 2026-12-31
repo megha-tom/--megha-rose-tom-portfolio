@@ -147,6 +147,16 @@ textarea {
   color: var(--coral);
 }
 
+/* Subtle Tactile Grain Overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
 /* Custom Cursor (Fine Desktop Pointers Only) */
 .cursor-ring,
 .cursor-dot {
@@ -155,18 +165,20 @@ textarea {
 
 @media (hover: hover) and (pointer: fine) {
   .cursor-ring {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: fixed;
     top: 0;
     left: 0;
     width: 34px;
     height: 34px;
-    border-radius: 50%;
+    border-radius: 999px;
     border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
     pointer-events: none;
     z-index: 900;
     transform: translate3d(-100px, -100px, 0);
-    transition: width 0.2s var(--ease-out), height 0.2s var(--ease-out), border-color 0.2s ease, opacity 0.2s ease;
+    transition: width 0.22s var(--ease-out), height 0.22s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
     opacity: 0;
   }
 
@@ -179,6 +191,27 @@ textarea {
     height: 48px;
     border-color: var(--coral);
     background: color-mix(in srgb, var(--coral) 8%, transparent);
+  }
+
+  .cursor-ring.is-project {
+    width: 72px;
+    height: 30px;
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .cursor-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .cursor-ring.is-project .cursor-label {
+    opacity: 1;
   }
 
   .cursor-dot {
