@@ -172,6 +172,11 @@
       kicker: "05 // OTHER SKILLS",
       title: "Responsive UI, Debugging & Version Control",
       context: "Everyday development & performance workflow"
+    },
+    mobile: {
+      kicker: "06 // MOBILE & CLOUD (PETBUDDY)",
+      title: "Kotlin, XML, Android Studio & Firebase",
+      context: "Applied in PetBuddy – Pet Care Management Application"
     }
   };
 
@@ -300,9 +305,9 @@
     const galleryClass = data.mobileGallery ? "drawer-gallery drawer-gallery-mobile" : "drawer-gallery";
     const galleryHtml = (data.gallery || [])
       .map(
-        (shot) => `
+        (shot, idx) => `
           <figure class="drawer-shot">
-            <button type="button" class="drawer-shot-btn" data-zoom-src="${shot.src}" data-zoom-caption="${data.title} — ${shot.caption}" aria-label="Zoom ${shot.caption}">
+            <button type="button" class="drawer-shot-btn" data-zoom-index="${idx}" aria-label="Zoom ${shot.caption}">
               <img src="${shot.src}" alt="${data.title} — ${shot.caption}" loading="lazy">
             </button>
             <figcaption>${shot.caption}</figcaption>
@@ -354,27 +359,50 @@
 
     drawerBody.querySelectorAll(".drawer-shot-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        openLightbox(
-          btn.getAttribute("data-zoom-src") || "",
-          btn.getAttribute("data-zoom-caption") || "Screenshot Preview"
-        );
+        const idx = Number(btn.getAttribute("data-zoom-index") || "0");
+        openLightbox(key, idx);
       });
     });
   }
 
-  /* Lightbox Zoom */
+  /* Lightbox Zoom with Prev / Next Navigation */
   const lightboxModal = document.getElementById("lightbox-modal");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxCounter = document.getElementById("lightbox-counter");
+  const lightboxPrevBtn = document.getElementById("lightbox-prev");
+  const lightboxNextBtn = document.getElementById("lightbox-next");
   const closeLightboxBtn = document.getElementById("close-lightbox");
 
-  function openLightbox(src, caption) {
-    if (!lightboxModal || !lightboxImg) return;
-    lightboxImg.src = src;
-    lightboxImg.alt = caption;
-    if (lightboxCaption) lightboxCaption.textContent = caption;
+  let activeGallery = [];
+  let activeGalleryTitle = "";
+  let activeShotIndex = 0;
+
+  function renderLightboxShot() {
+    if (!lightboxImg || activeGallery.length === 0) return;
+    const shot = activeGallery[activeShotIndex];
+    const fullCaption = `${activeGalleryTitle} — ${shot.caption}`;
+    lightboxImg.src = shot.src;
+    lightboxImg.alt = fullCaption;
+    if (lightboxCaption) lightboxCaption.textContent = shot.caption;
+    if (lightboxCounter) lightboxCounter.textContent = `${activeShotIndex + 1} / ${activeGallery.length}`;
+  }
+
+  function openLightbox(projectKey, index = 0) {
+    const data = projectData[projectKey];
+    if (!lightboxModal || !data || !data.gallery || data.gallery.length === 0) return;
+    activeGallery = data.gallery;
+    activeGalleryTitle = data.title;
+    activeShotIndex = Math.max(0, Math.min(index, activeGallery.length - 1));
+    renderLightboxShot();
     lightboxModal.hidden = false;
     if (closeLightboxBtn) closeLightboxBtn.focus();
+  }
+
+  function stepLightbox(delta) {
+    if (!lightboxModal || lightboxModal.hidden || activeGallery.length === 0) return;
+    activeShotIndex = (activeShotIndex + delta + activeGallery.length) % activeGallery.length;
+    renderLightboxShot();
   }
 
   function closeLightbox() {
@@ -383,6 +411,8 @@
     if (lightboxImg) lightboxImg.src = "";
   }
 
+  if (lightboxPrevBtn) lightboxPrevBtn.addEventListener("click", () => stepLightbox(-1));
+  if (lightboxNextBtn) lightboxNextBtn.addEventListener("click", () => stepLightbox(1));
   if (closeLightboxBtn) closeLightboxBtn.addEventListener("click", closeLightbox);
   if (lightboxModal) {
     lightboxModal.addEventListener("click", (event) => {
@@ -706,6 +736,12 @@
       event.preventDefault();
       if (cmdPalette && cmdPalette.hidden) openCommandPalette();
       else closeCommandPalette();
+    } else if (event.key === "ArrowLeft" && lightboxModal && !lightboxModal.hidden) {
+      event.preventDefault();
+      stepLightbox(-1);
+    } else if (event.key === "ArrowRight" && lightboxModal && !lightboxModal.hidden) {
+      event.preventDefault();
+      stepLightbox(1);
     } else if (event.key === "Escape") {
       if (lightboxModal && !lightboxModal.hidden) {
         closeLightbox();
@@ -745,6 +781,24 @@
   });
 
   const mailtoForm = document.getElementById("mailto-form");
+  const copyDraftBtn = document.getElementById("copy-draft-btn");
+
+  if (copyDraftBtn) {
+    copyDraftBtn.addEventListener("click", () => {
+      const name = (document.getElementById("sender-name")?.value || "").trim();
+      const subject = (document.getElementById("email-subject")?.value || "").trim() || "Portfolio Inquiry";
+      const message = (document.getElementById("email-message")?.value || "").trim();
+      const formatted = [
+        "To: megharosetom@gmail.com",
+        `Subject: ${subject}`,
+        "",
+        message || "(Write your message here)",
+        name ? `\nFrom: ${name}` : ""
+      ].filter(Boolean).join("\n");
+      copyText(formatted);
+    });
+  }
+
   if (mailtoForm) {
     mailtoForm.addEventListener("submit", (event) => {
       event.preventDefault();
